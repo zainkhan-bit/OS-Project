@@ -1,0 +1,11 @@
+{
+  "name": "dining-philosophers-simulator",
+  "version": "1.0.0",
+  "description": "Dining Philosophers: Deadlock and Synchronization Simulator (Operating Systems course project)",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/simulation.test.js",
+    "start": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "license": "MIT"
+}

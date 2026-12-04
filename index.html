@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dining Philosophers Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Dining Philosophers</h1>
+    <p class="subtitle">Deadlock and Synchronization Simulator &middot; Operating Systems project</p>
+  </header>
+
+  <main class="layout">
+    <!-- Left column: table animation and controls -->
+    <section class="panel table-panel">
+      <div class="status-bar">
+        <span id="status-badge" class="badge badge-idle">Paused</span>
+        <span>Tick <strong id="tick">0</strong></span>
+        <span id="strategy-label"></span>
+      </div>
+
+      <canvas id="table" width="560" height="560" aria-label="Dining table animation"></canvas>
+
+      <div class="legend">
+        <span><i class="dot thinking"></i>Thinking</span>
+        <span><i class="dot hungry"></i>Hungry</span>
+        <span><i class="dot eating"></i>Eating</span>
+        <span><i class="dot deadlocked"></i>Deadlocked</span>
+        <span><i class="ring starving"></i>Starving</span>
+      </div>
+
+      <div class="controls">
+        <div class="buttons">
+          <button id="btn-start" class="primary">Start</button>
+          <button id="btn-pause">Pause</button>
+          <button id="btn-step" title="Advance one tick">Step</button>
+          <button id="btn-reset">Reset</button>
+        </div>
+        <div class="buttons">
+          <button id="btn-recover" title="Break the deadlock by forcing the philosophers to drop their forks" disabled>Recover (preempt)</button>
+        </div>
+
+        <label class="field">
+          <span>Strategy</span>
+          <select id="strategy">
+            <option value="naive">Naive: left fork first (deadlock)</option>
+            <option value="ordering">Fix 1: Resource ordering</option>
+            <option value="waiter">Fix 2: Waiter (max 4 at a time)</option>
+            <option value="atomic">Fix 3: Semaphores / mutex (both forks atomically)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Speed <output id="speed-out">6</output> ticks/s</span>
+          <input id="speed" type="range" min="1" max="30" value="6">
+        </label>
+
+        <p class="note">Deadlock depends on timing. If the naive table keeps eating, press Reset and Start again, or raise the hesitation.</p>
+
+        <label class="field">
+          <span>Hesitation between forks <output id="delay-out">4</output> ticks</span>
+          <input id="delay" type="range" min="0" max="10" value="4">
+        </label>
+      </div>
+    </section>
+
+    <!-- Right column: explanation, statistics, log -->
+    <section class="side">
+      <div class="panel">
+        <h2 id="strategy-title">Strategy</h2>
+        <p id="strategy-desc"></p>
+        <h3>Deadlock conditions (Coffman)</h3>
+        <ul class="conditions" id="conditions"></ul>
+        <p class="note" id="strategy-broken"></p>
+      </div>
+
+      <div class="panel">
+        <h2>Statistics</h2>
+        <div class="summary">
+          <div><span class="num" id="stat-meals">0</span><span class="lbl">Total meals</span></div>
+          <div><span class="num" id="stat-wait">0</span><span class="lbl">Avg wait (ticks)</span></div>
+          <div><span class="num" id="stat-deadlocks">0</span><span class="lbl">Deadlocks</span></div>
+          <div><span class="num" id="stat-starving">None</span><span class="lbl">Starving</span></div>
+        </div>
+        <table class="stats">
+          <thead>
+            <tr><th>Philosopher</th><th>State</th><th>Meals</th><th>Avg wait</th><th>Max wait</th><th>Waiting now</th></tr>
+          </thead>
+          <tbody id="stats-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Compare strategies</h2>
+        <p class="note">Runs every strategy 30 times for 600 ticks each in the background, with the same random seeds.</p>
+        <button id="btn-compare">Run comparison</button>
+        <table class="stats" id="compare-table" hidden>
+          <thead>
+            <tr><th>Strategy</th><th>Deadlocked runs</th><th>Meals / run</th><th>Avg wait</th><th>Max wait</th><th>Fairness</th></tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Live log</h2>
+        <ol id="log" class="log"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Zain Khan (66157) &amp; Sameer Abdullah (64860) &middot; BSSE5-2 &middot; Riphah International University</footer>
+
+  <script src="js/simulation.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
